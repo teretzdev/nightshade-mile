@@ -1,0 +1,218 @@
+{
+  "venue": "Nightshade Mile",
+  "content": "club district raid map - 3D district model built in 4 generation passes",
+  "generator": "python -m worldsmith_planner.make_club_district_glb",
+  "format": "glTF 2.0 binary (.glb)",
+  "worldsmith_generator_count": 22,
+  "worldsmith_generators": [
+    {
+      "key": "req-0",
+      "item_name": "01 World - Nightshade Mile",
+      "generator": "World",
+      "step": 1
+    },
+    {
+      "key": "req-1",
+      "item_name": "02 NPC - Nightshade Mile",
+      "generator": "NPC",
+      "step": 2
+    },
+    {
+      "key": "req-2",
+      "item_name": "03 Group - Nightshade Mile",
+      "generator": "Group",
+      "step": 3
+    },
+    {
+      "key": "req-3",
+      "item_name": "04 Shop - Nightshade Mile",
+      "generator": "Shop",
+      "step": 4
+    },
+    {
+      "key": "req-4",
+      "item_name": "05 Encounter - Nightshade Mile",
+      "generator": "Encounter",
+      "step": 5
+    },
+    {
+      "key": "req-5",
+      "item_name": "06 Quest - Nightshade Mile",
+      "generator": "Quest",
+      "step": 6
+    },
+    {
+      "key": "req-6",
+      "item_name": "07 Story - Nightshade Mile",
+      "generator": "Story",
+      "step": 7
+    },
+    {
+      "key": "req-7",
+      "item_name": "08 Monster - Nightshade Mile",
+      "generator": "Monster",
+      "step": 8
+    },
+    {
+      "key": "req-8",
+      "item_name": "09 Trap - Nightshade Mile",
+      "generator": "Trap",
+      "step": 9
+    },
+    {
+      "key": "req-9",
+      "item_name": "10 Puzzle - Nightshade Mile",
+      "generator": "Puzzle",
+      "step": 10
+    },
+    {
+      "key": "req-10",
+      "item_name": "11 Magic Item - Nightshade Mile",
+      "generator": "Magic Item",
+      "step": 11
+    },
+    {
+      "key": "req-11",
+      "item_name": "12 Spell - Nightshade Mile",
+      "generator": "Spell",
+      "step": 12
+    },
+    {
+      "key": "req-12",
+      "item_name": "13 Deity - Nightshade Mile",
+      "generator": "Deity",
+      "step": 13
+    },
+    {
+      "key": "req-13",
+      "item_name": "14 Species - Nightshade Mile",
+      "generator": "Species",
+      "step": 14
+    },
+    {
+      "key": "req-14",
+      "item_name": "15 Class - Nightshade Mile",
+      "generator": "Class",
+      "step": 15
+    },
+    {
+      "key": "req-15",
+      "item_name": "16 Feat - Nightshade Mile",
+      "generator": "Feat",
+      "step": 16
+    },
+    {
+      "key": "req-16",
+      "item_name": "17 Player - Nightshade Mile",
+      "generator": "Player",
+      "step": 17
+    },
+    {
+      "key": "req-17",
+      "item_name": "18 Treasure - Nightshade Mile",
+      "generator": "Treasure",
+      "step": 18
+    },
+    {
+      "key": "req-18",
+      "item_name": "19 Roll Table - Nightshade Mile",
+      "generator": "Roll Table",
+      "step": 19
+    },
+    {
+      "key": "req-19",
+      "item_name": "20 Calendar - Nightshade Mile",
+      "generator": "Calendar",
+      "step": 20
+    },
+    {
+      "key": "req-20",
+      "item_name": "21 Mount - Nightshade Mile",
+      "generator": "Mount",
+      "step": 21
+    },
+    {
+      "key": "req-21",
+      "item_name": "22 Familiar - Nightshade Mile",
+      "generator": "Familiar",
+      "step": 22
+    }
+  ],
+  "units": "meters, Y up, right-handed",
+  "scale": "1 map pixel = 0.05 m (district about 86 m x 48 m)",
+  "passes": [
+    {
+      "pass": 1,
+      "slug": "shell",
+      "name": "Shell",
+      "file": "pass1_shell.glb",
+      "adds": "District ground slab, 3 alleys (Rat Run, Bone Alley, Static Lane), 2 streets (Hush Street, Velvet Row), 11 block shells (floors and walls) and the hidden Vault Room under Club Halcyon with its tunnel from the Cannery.",
+      "bytes": 77196,
+      "sha256": "0d6c79cebc41a877bef2fc78cf8b7aa32470bf5039eb9310fa369c97c93bb39e",
+      "nodes_added": 32,
+      "nodes_cumulative": 32,
+      "triangles_added": 828,
+      "triangles_cumulative": 828,
+      "vertices_cumulative": 1656,
+      "materials_cumulative": 17
+    },
+    {
+      "pass": 2,
+      "slug": "fixtures",
+      "name": "Fixtures",
+      "file": "pass2_fixtures.glb",
+      "adds": "Club Halcyon (dance floor, stage, DJ booth, main bar, east bar, chill room, breaker room), Hotel Velvet (lobby, lobby office, lift, hotel bar, penthouse floor), The Pit (cage, betting, bar, back office), Skyrail Station (3 platforms, ticket hall, newsstand), Garage Lift (5-car stack, lift), Canal Dock (water, skiff, boat lockers, sluice gate), Neon Arcade Market (4 stalls, ripperdoc chair, fence stall, lockers, noodle counters), Bone Alley Tenements (3 rows of 5 rooms), Subway Stair (stair landing, 3 vending machines), Cannery (10 lockers, loading bay, cold room), Bassment (cave floor, cave bar, cloakroom) and Static Lane Yard (3 containers).",
+      "bytes": 182532,
+      "sha256": "e6e27109e86597744ac8f0cc6ecc936c3b5cd6f42baad7b54d9b05da8b7c1d04",
+      "nodes_added": 43,
+      "nodes_cumulative": 75,
+      "triangles_added": 1336,
+      "triangles_cumulative": 2164,
+      "vertices_cumulative": 3900,
+      "materials_cumulative": 28
+    },
+    {
+      "pass": 3,
+      "slug": "props",
+      "name": "Props",
+      "file": "pass3_props.glb",
+      "adds": "The 15 loot nodes (HAL-BAR, HAL-VIP, DJ, HUSH, OFFICE, PENT, PIT-SAFE, BASS-CLOAK, MKT-LOCKERS, CAN-LOCKERS and vault crates V1-V5), the 5 exfil pads (E1-E5), the 9 cut-through markers (P1-P9, P8 hidden), the 3 breaker boxes, street cover, Velvet Row steam vents, Static Lane Yard cover and the Cannery hatch.",
+      "bytes": 269944,
+      "sha256": "bcdcede11bfb0942360f4b5ba57e9eed7f95ff86d2a6230fd37facd03c1fb3d2",
+      "nodes_added": 36,
+      "nodes_cumulative": 111,
+      "triangles_added": 1372,
+      "triangles_cumulative": 3536,
+      "vertices_cumulative": 5610,
+      "materials_cumulative": 33
+    },
+    {
+      "pass": 4,
+      "slug": "cast_locks",
+      "name": "Cast and vault locks",
+      "file": "pass4_cast_locks.glb",
+      "adds": "The 17 named cast tokens (12 Velvet Jackals: Vanta Six, Rook Halloran, Moxie Cyan, Deacon Pale, Sister Static, Tally Vane, Gutter Saint, Nyx Caliber, Kilowatt Brask, Lace Marrow, Pup Mendoza, Old Cass; 5 neutrals: Mama Ocho, Splice, Toll, Wick, Inspector Vale) and the vault door with its 3 locks (Vault Key, Gate Code, Rave Override).",
+      "bytes": 471636,
+      "sha256": "9c4f3c6cc2aa1560003d655e77807337aaa5ddcbde575a14dd2fb348940569ee",
+      "nodes_added": 22,
+      "nodes_cumulative": 133,
+      "triangles_added": 5808,
+      "triangles_cumulative": 9344,
+      "vertices_cumulative": 10087,
+      "materials_cumulative": 52
+    }
+  ],
+  "final": {
+    "file": "nightshade_mile.glb",
+    "equals_pass": 4,
+    "pass_file": "pass4_cast_locks.glb",
+    "bytes": 471636,
+    "sha256": "9c4f3c6cc2aa1560003d655e77807337aaa5ddcbde575a14dd2fb348940569ee"
+  },
+  "totals": {
+    "nodes": 133,
+    "triangles": 9344,
+    "vertices": 10087,
+    "materials": 52
+  }
+}
