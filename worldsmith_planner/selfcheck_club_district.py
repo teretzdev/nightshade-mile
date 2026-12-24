@@ -11,10 +11,11 @@ Regenerates the plan, district maps, interiors, GM pack and theme folder, then c
   - the 3 SVGs are valid XML
   - GM map has the vault, the 12 Jackals and the endings
   - player handout has no GM info (vault, tunnel, endings, gang names) and keeps E1-E5
-  - the GLB export has 4 stacked generation passes plus the final model, all valid
+  - the GLB export has 5 stacked generation passes plus the final model, all valid
     glTF 2.0 binaries: pass 4 has the 17 named cast tokens (12 Jackals + 5 neutrals),
-    5 exfil pads, 9 cut-through markers and 3 vault locks; pass 1 has none; and
-    nightshade_mile.glb equals pass 4
+    5 exfil pads, 9 cut-through markers and 3 vault locks; pass 1 has none; pass 5
+    adds the surrounding city buildings (outer ring + skyline); and
+    nightshade_mile.glb equals pass 5
   - theme list has no shared save folder; the NightshadeMile folder is complete and matches
     (other themes in themes.json are listed but their folders are not checked here)
 
@@ -186,7 +187,7 @@ def main() -> int:
     glb_dir = NM / "glb"
     manifest = json.loads((glb_dir / "passes.json").read_text(encoding="utf-8"))
     passes = manifest["passes"]
-    check("GLB export has 4 generation passes", [p["pass"] for p in passes] == [1, 2, 3, 4],
+    check("GLB export has 5 generation passes", [p["pass"] for p in passes] == [1, 2, 3, 4, 5],
           f"found passes {[p['pass'] for p in passes]}")
     glb_files = [p["file"] for p in passes] + [manifest["final"]["file"]]
     bad_glb: list[str] = []
@@ -207,12 +208,12 @@ def main() -> int:
         if entry and (entry["bytes"] != len(data)
                       or entry["sha256"] != hashlib.sha256(data).hexdigest()):
             bad_meta.append(name)
-    check("all 5 GLB files are valid glTF 2.0 binaries", not bad_glb, "; ".join(bad_glb))
+    check(f"all {len(glb_files)} GLB files are valid glTF 2.0 binaries", not bad_glb, "; ".join(bad_glb))
     check("passes.json sizes and hashes match the GLB files", not bad_meta, ", ".join(bad_meta))
-    if len(summaries) == len(glb_files) and len(passes) == 4:
+    if len(summaries) == len(glb_files) and len(passes) == 5:
         counts = [summaries[p["file"]]["nodes"] for p in passes]
-        check("each pass adds content (node count rises 4 times)",
-              counts == sorted(counts) and len(set(counts)) == 4, str(counts))
+        check("each pass adds content (node count rises 5 times)",
+              counts == sorted(counts) and len(set(counts)) == 5, str(counts))
         final_names = set(summaries[passes[-1]["file"]]["node_names"])
         first_names = set(summaries[passes[0]["file"]]["node_names"])
         missing_cast = [c[0] for c in CAST if f"Cast/{c[0]}" not in final_names]
@@ -243,10 +244,14 @@ def main() -> int:
                       for n in first_names))
         check("passes stack (pass 1 nodes are inside pass 4)", first_names <= final_names,
               f"{len(first_names - final_names)} missing")
+        building_names = [n for n in final_names if n.startswith("Buildings/")]
+        check("pass 5 adds the surrounding city buildings (ring + skyline)",
+              len(building_names) >= 40,
+              f"found {len(building_names)} building nodes")
         final_path = glb_dir / manifest["final"]["file"]
-        pass4_path = glb_dir / passes[-1]["file"]
-        check("nightshade_mile.glb is identical to pass 4",
-              final_path.read_bytes() == pass4_path.read_bytes())
+        pass5_path = glb_dir / passes[-1]["file"]
+        check("nightshade_mile.glb is identical to pass 5",
+              final_path.read_bytes() == pass5_path.read_bytes())
 
     # ---- GM map content
     gm_map = (NM / "map_club_district.svg").read_text(encoding="utf-8")
@@ -304,8 +309,8 @@ def main() -> int:
                 "gm_pack/night.md", "gm_pack/stats.md", "gm_pack/opening_scene.md",
                 "gm_pack/arc.md",
                 "glb/nightshade_mile.glb", "glb/pass1_shell.glb", "glb/pass2_fixtures.glb",
-                "glb/pass3_props.glb", "glb/pass4_cast_locks.glb", "glb/passes.json",
-                "glb/passes.md"]
+                "glb/pass3_props.glb", "glb/pass4_cast_locks.glb", "glb/pass5_buildings.glb",
+                "glb/passes.json", "glb/passes.md"]
         gone = [n for n in need if not (folder / n).is_file()]
         check("NightshadeMile save folder has all files", not gone, ", ".join(gone))
         check("NightshadeMile theme records the WorldSmith save path",

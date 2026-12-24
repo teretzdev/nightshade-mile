@@ -1,6 +1,6 @@
 {
   "venue": "Nightshade Mile",
-  "content": "club district raid map - 3D district model built in 4 generation passes",
+  "content": "club district raid map - 3D district model built in 5 generation passes",
   "generator": "python -m worldsmith_planner.make_club_district_glb",
   "format": "glTF 2.0 binary (.glb)",
   "worldsmith_generator_count": 22,
@@ -148,7 +148,7 @@
       "file": "pass1_shell.glb",
       "adds": "District ground slab, 3 alleys (Rat Run, Bone Alley, Static Lane), 2 streets (Hush Street, Velvet Row), 11 block shells (floors and walls) and the hidden Vault Room under Club Halcyon with its tunnel from the Cannery.",
       "bytes": 77196,
-      "sha256": "0d6c79cebc41a877bef2fc78cf8b7aa32470bf5039eb9310fa369c97c93bb39e",
+      "sha256": "bb25de290794ab62714cf9c01f41806b0945bea52e93857174490f268873d095",
       "nodes_added": 32,
       "nodes_cumulative": 32,
       "triangles_added": 828,
@@ -163,7 +163,7 @@
       "file": "pass2_fixtures.glb",
       "adds": "Club Halcyon (dance floor, stage, DJ booth, main bar, east bar, chill room, breaker room), Hotel Velvet (lobby, lobby office, lift, hotel bar, penthouse floor), The Pit (cage, betting, bar, back office), Skyrail Station (3 platforms, ticket hall, newsstand), Garage Lift (5-car stack, lift), Canal Dock (water, skiff, boat lockers, sluice gate), Neon Arcade Market (4 stalls, ripperdoc chair, fence stall, lockers, noodle counters), Bone Alley Tenements (3 rows of 5 rooms), Subway Stair (stair landing, 3 vending machines), Cannery (10 lockers, loading bay, cold room), Bassment (cave floor, cave bar, cloakroom) and Static Lane Yard (3 containers).",
       "bytes": 182532,
-      "sha256": "e6e27109e86597744ac8f0cc6ecc936c3b5cd6f42baad7b54d9b05da8b7c1d04",
+      "sha256": "a458b2182d3d9eae06a5aac7b9673ef125a56274d0e3cfe851a094a8031104b3",
       "nodes_added": 43,
       "nodes_cumulative": 75,
       "triangles_added": 1336,
@@ -178,7 +178,7 @@
       "file": "pass3_props.glb",
       "adds": "The 15 loot nodes (HAL-BAR, HAL-VIP, DJ, HUSH, OFFICE, PENT, PIT-SAFE, BASS-CLOAK, MKT-LOCKERS, CAN-LOCKERS and vault crates V1-V5), the 5 exfil pads (E1-E5), the 9 cut-through markers (P1-P9, P8 hidden), the 3 breaker boxes, street cover, Velvet Row steam vents, Static Lane Yard cover and the Cannery hatch.",
       "bytes": 269944,
-      "sha256": "bcdcede11bfb0942360f4b5ba57e9eed7f95ff86d2a6230fd37facd03c1fb3d2",
+      "sha256": "f035b744eeb9678888cc63331ceac4007bf44d25c7a3f78eab2773fa26ab3c6a",
       "nodes_added": 36,
       "nodes_cumulative": 111,
       "triangles_added": 1372,
@@ -193,26 +193,41 @@
       "file": "pass4_cast_locks.glb",
       "adds": "The 17 named cast tokens (12 Velvet Jackals: Vanta Six, Rook Halloran, Moxie Cyan, Deacon Pale, Sister Static, Tally Vane, Gutter Saint, Nyx Caliber, Kilowatt Brask, Lace Marrow, Pup Mendoza, Old Cass; 5 neutrals: Mama Ocho, Splice, Toll, Wick, Inspector Vale) and the vault door with its 3 locks (Vault Key, Gate Code, Rave Override).",
       "bytes": 471636,
-      "sha256": "9c4f3c6cc2aa1560003d655e77807337aaa5ddcbde575a14dd2fb348940569ee",
+      "sha256": "a6d865925bd5ee29aaa5a847c787ccb27bf9aaf7c4430a6bbc18d2e399522d32",
       "nodes_added": 22,
       "nodes_cumulative": 133,
       "triangles_added": 5808,
       "triangles_cumulative": 9344,
       "vertices_cumulative": 10087,
       "materials_cumulative": 52
+    },
+    {
+      "pass": 5,
+      "slug": "buildings",
+      "name": "Buildings",
+      "file": "pass5_buildings.glb",
+      "adds": "The surrounding lower-city buildings: a wider outer ground slab, an outer ring of mid-rise blocks on the north, south, west and east sides of the district, and a far skyline of 22 tall towers. Each building has a roof plant room, a neon facade band facing the district and (on every third) a red antenna.",
+      "bytes": 810264,
+      "sha256": "e75c8e8247872e5e9672ae3fb0a481fc6385eef0576299c2e51c051f51c900fa",
+      "nodes_added": 62,
+      "nodes_cumulative": 195,
+      "triangles_added": 5096,
+      "triangles_cumulative": 14440,
+      "vertices_cumulative": 16612,
+      "materials_cumulative": 53
     }
   ],
   "final": {
     "file": "nightshade_mile.glb",
-    "equals_pass": 4,
-    "pass_file": "pass4_cast_locks.glb",
-    "bytes": 471636,
-    "sha256": "9c4f3c6cc2aa1560003d655e77807337aaa5ddcbde575a14dd2fb348940569ee"
+    "equals_pass": 5,
+    "pass_file": "pass5_buildings.glb",
+    "bytes": 810264,
+    "sha256": "e75c8e8247872e5e9672ae3fb0a481fc6385eef0576299c2e51c051f51c900fa"
   },
   "totals": {
-    "nodes": 133,
-    "triangles": 9344,
-    "vertices": 10087,
-    "materials": 52
+    "nodes": 195,
+    "triangles": 14440,
+    "vertices": 16612,
+    "materials": 53
   }
 }

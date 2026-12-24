@@ -12,7 +12,8 @@ The 22 WorldSmith generator prompts are part of the scene data.
 
 - Project root: NightshadeMileProject/ (copy of NightshadeMile/).
 - Assets in nightshade_mile/: plan, runbook, 3 maps (svg+txt), 7 GM pack md files,
-  glb/ (5 GLBs + passes.json/md), nightshade_mile asset docs.
+  glb/ (6 GLBs + passes.json/md; pass 5 adds the surrounding lower-city buildings),
+  nightshade_mile asset docs.
 - saved_items/NightshadeMile/: saved theme folder with 28 files.
 - worldsmith_planner/: full planner package copy.
 - all_generators.md, all_generators.json, all_generators.pdf: combined 22 generator prompts.

@@ -23,10 +23,14 @@ Every pass is a full .glb that holds all earlier passes plus new content:
                      Static Lane Yard cover and the Cannery hatch
   Pass 4  Cast       the 17 named cast tokens (12 Velvet Jackals + 5 neutrals)
                      and the vault door with its 3 locks
+  Pass 5  Buildings  the surrounding lower-city buildings: an outer ring of
+                     mid-rise blocks on all four sides of the district, a far
+                     skyline of tall towers, and a wider outer ground slab
 
 Writes into nightshade_mile/glb/:
   pass1_shell.glb, pass2_fixtures.glb, pass3_props.glb, pass4_cast_locks.glb,
-  nightshade_mile.glb (final, same bytes as pass 4), passes.json, passes.md
+  pass5_buildings.glb, nightshade_mile.glb (final, same bytes as pass 5),
+  passes.json, passes.md
 
 Coordinates come from the district map in make_club_district_map.py:
 1 map pixel = 0.05 m. Y is up. The Vault Room sits one level down (Y = -3.6 m)
@@ -38,6 +42,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -542,6 +547,108 @@ def pass_cast_locks(s: Site) -> None:
     s.b.node(core_node, core_info)
 
 
+def _add_building(s: Site, rng: random.Random, ring: str, idx: int, x: float, y: float,
+                  w: float, d: float, h: float, facing: str, mat: str, neon: str,
+                  tall: bool = False) -> None:
+    """One city building: body box, roof unit, neon facade band and maybe an antenna."""
+    node = f"Buildings/{ring}/{idx:02d}"
+    info = {
+        "kind": "building",
+        "ring": ring,
+        "name": f"{ring} block {idx:02d}",
+        "height_m": round(h, 1),
+        "storeys": max(1, round(h / 3.2)),
+    }
+    base = -0.05
+    s.box(node, mat, x, y, w, d, h, base=base, room=f"Lower city - {ring} ring", **info)
+    # roof plant room
+    s.box(node, "vent", x + w * 0.2, y + d * 0.25, w * 0.4, d * 0.35, 1.8, base=base + h,
+          room=f"Lower city - {ring} ring", **info)
+    # neon facade band on the side that faces the district
+    if facing == "S":
+        bx, by, bw, bd = x + 12, y + d - 8, w - 24, 8
+    elif facing == "N":
+        bx, by, bw, bd = x + 12, y, w - 24, 8
+    elif facing == "E":
+        bx, by, bw, bd = x + w - 8, y + 12, 8, d - 24
+    else:  # "W"
+        bx, by, bw, bd = x, y + 12, 8, d - 24
+    s.box(node, neon, bx, by, bw, bd, 0.6, base=base + h * 0.55,
+          room=f"Lower city - {ring} ring", **info)
+    if idx % 3 == 0:
+        cx, cy = x + w * 0.72, y + d * 0.5
+        s.cyl(node, "red", cx, cy, 0.09, 2.6, base=base + h + 1.8, segments=8,
+              room=f"Lower city - {ring} ring", **info)
+        s.sphere(node, "red", cx, cy, base + h + 4.55, 0.14, room=f"Lower city - {ring} ring", **info)
+
+
+def pass_buildings(s: Site) -> None:
+    rng = random.Random(2099)
+    # wider outer ground slab for the lower city around the district
+    s.box("Buildings/Ground", "ground", -640, -600, 3000, 2240, 0.3, base=-0.35, kind="ground",
+          room="Lower city (surrounding blocks)")
+    mats = ["wall_block", "dark", "steel", "vent"]
+    neons = ["cyan", "pink", "purple", "gold", "green", "orange"]
+    heights = [9.0, 12.0, 15.0, 18.0, 22.0, 26.0]
+
+    def ring_row(ring: str, axis: str, start: float, end: float, lo: float,
+                 facing: str) -> int:
+        pos = start
+        idx = 1
+        while pos < end:
+            w = rng.choice((150.0, 170.0, 190.0, 210.0))
+            d = rng.choice((120.0, 140.0, 160.0))
+            h = rng.choice(heights)
+            mat = mats[rng.randrange(len(mats))]
+            neon = neons[rng.randrange(len(neons))]
+            if axis == "x":
+                _add_building(s, rng, ring, idx, pos, lo, w, d, h, facing, mat, neon)
+                pos += w + rng.choice((24.0, 36.0, 48.0))
+            else:
+                _add_building(s, rng, ring, idx, lo, pos, w, d, h, facing, mat, neon)
+                pos += d + rng.choice((24.0, 36.0, 48.0))
+            idx += 1
+        return idx - 1
+
+    ring_row("North", "x", -500.0, 2260.0, -260.0, "S")
+    ring_row("South", "x", -500.0, 2260.0, 1180.0, "N")
+    ring_row("West", "y", 40.0, 1080.0, -360.0, "E")
+    ring_row("East", "y", 40.0, 1080.0, 1800.0, "W")
+
+    # far skyline: tall slim towers behind the ring
+    towers = [
+        ("Northwest", -560, -470, 170, 150, 34.0),
+        ("North", -220, -520, 150, 140, 40.0),
+        ("North", 180, -500, 180, 150, 30.0),
+        ("North", 620, -530, 160, 140, 44.0),
+        ("North", 1080, -500, 180, 150, 32.0),
+        ("North", 1520, -520, 160, 140, 38.0),
+        ("North", 1980, -480, 170, 150, 30.0),
+        ("Northeast", 2260, -300, 150, 170, 36.0),
+        ("East", 2280, 120, 140, 170, 42.0),
+        ("East", 2300, 560, 130, 180, 34.0),
+        ("East", 2280, 900, 140, 160, 39.0),
+        ("Southeast", 2240, 1440, 160, 150, 31.0),
+        ("South", 1780, 1500, 170, 150, 36.0),
+        ("South", 1240, 1520, 180, 140, 33.0),
+        ("South", 760, 1500, 160, 150, 41.0),
+        ("South", 260, 1530, 180, 140, 30.0),
+        ("South", -260, 1500, 170, 150, 37.0),
+        ("Southwest", -560, 1420, 150, 170, 33.0),
+        ("West", -560, 1000, 140, 170, 40.0),
+        ("West", -570, 540, 150, 160, 35.0),
+        ("West", -560, 80, 140, 170, 43.0),
+        ("Northwest", -540, -300, 150, 150, 37.0),
+    ]
+    for i, (ring, x, y, w, d, h) in enumerate(towers, 1):
+        mat = mats[i % len(mats)]
+        neon = neons[i % len(neons)]
+        facing = {"North": "S", "South": "N", "East": "W", "West": "E",
+                  "Northwest": "S", "Northeast": "S", "Southwest": "N",
+                  "Southeast": "N"}[ring]
+        _add_building(s, rng, "Skyline " + ring, i, x, y, w, d, h, facing, mat, neon, tall=True)
+
+
 PASSES = [
     (1, "shell", "Shell", "pass1_shell.glb",
      "District ground slab, 3 alleys (Rat Run, Bone Alley, Static Lane), 2 streets (Hush Street, "
@@ -570,6 +677,12 @@ PASSES = [
      "Pup Mendoza, Old Cass; 5 neutrals: Mama Ocho, Splice, Toll, Wick, Inspector Vale) and the "
      "vault door with its 3 locks (Vault Key, Gate Code, Rave Override).",
      pass_cast_locks),
+    (5, "buildings", "Buildings", "pass5_buildings.glb",
+     "The surrounding lower-city buildings: a wider outer ground slab, an outer ring of "
+     "mid-rise blocks on the north, south, west and east sides of the district, and a far "
+     "skyline of 22 tall towers. Each building has a roof plant room, a neon facade band "
+     "facing the district and (on every third) a red antenna.",
+     pass_buildings),
 ]
 
 
@@ -589,7 +702,7 @@ def build_all(out_dir: Path = OUT_DIR) -> dict:
         cur = builder.stats()
         builder.asset_extras = {
             "venue": "Nightshade Mile",
-            "content": "club district raid map - 3D district model built in 4 generation passes",
+            "content": "club district raid map - 3D district model built in 5 generation passes",
             "pass": number,
             "pass_name": name,
             "units": "meters, Y up, right-handed",
@@ -624,7 +737,7 @@ def build_all(out_dir: Path = OUT_DIR) -> dict:
     (out_dir / final_name).write_bytes(final_bytes)
     manifest = {
         "venue": "Nightshade Mile",
-        "content": "club district raid map - 3D district model built in 4 generation passes",
+        "content": "club district raid map - 3D district model built in 5 generation passes",
         "generator": "python -m worldsmith_planner.make_club_district_glb",
         "format": "glTF 2.0 binary (.glb)",
         "worldsmith_generator_count": len(WS_NAMES),

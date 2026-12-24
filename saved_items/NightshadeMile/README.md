@@ -33,7 +33,8 @@ Regenerating this theme writes here and does not touch any other theme.
 - `glb/pass2_fixtures.glb` — pass 2: + Club Halcyon, Hotel Velvet, The Pit, Skyrail, Garage Lift, Canal Dock, market, tenements, subway, Cannery, Bassment, yard fixtures
 - `glb/pass3_props.glb` — pass 3: + 15 loot nodes (incl. vault crates V1-V5), 5 exfil pads, 9 cut-through markers, 3 breaker boxes, cover and hatch
 - `glb/pass4_cast_locks.glb` — pass 4: + 17 named cast tokens (12 Velvet Jackals + 5 neutrals) and the vault door with 3 locks
-- `glb/nightshade_mile.glb` — final 3D model (same as pass 4)
+- `glb/pass5_buildings.glb` — pass 5: + surrounding lower-city buildings (outer ring on all four sides and a far skyline of 22 tall towers, each with a roof unit and neon facade band)
+- `glb/nightshade_mile.glb` — final 3D model (same as pass 5)
 - `glb/passes.json` / `glb/passes.md` — pass list with node, triangle and size counts
 
 ## Regenerate
