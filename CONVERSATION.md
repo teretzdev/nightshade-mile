@@ -10,7 +10,7 @@ The 22 WorldSmith generator prompts are part of the scene data.
 
 ## What was built
 
-- Project root: NightshadeMileProject/ (copy of NightshadeMile/).
+- Project root: nightshade-mile/ (copy of the shared planner).
 - Assets in nightshade_mile/: plan, runbook, 3 maps (svg+txt), 7 GM pack md files,
   glb/ (6 GLBs + passes.json/md; pass 5 adds the surrounding lower-city buildings),
   nightshade_mile asset docs.
@@ -27,8 +27,8 @@ The 22 WorldSmith generator prompts are part of the scene data.
 - python -m worldsmith_planner.render_club_district_combined
 - python -m worldsmith_planner.make_pdf_bundles NightshadeMile
 - python -m worldsmith_planner.save_club_district_theme
-- python -m worldsmith_planner.selfcheck_club_district  (58 of 58 pass, exit 0)
-- python NightshadeMileProject/render_preview.py hero  (run from parent; or python render_preview.py hero from this root)
+- python -m worldsmith_planner.selfcheck_club_district  (59 of 59 pass, exit 0)
+- python nightshade-mile/render_preview.py hero  (run from parent; or python render_preview.py hero from this root)
 
 ## WorldSmith status
 

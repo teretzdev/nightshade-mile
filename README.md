@@ -14,7 +14,7 @@ Self-contained: the generator package and all Nightshade Mile files live here.
 ## Run the plan from this folder
 
 ```bash
-cd NightshadeMile
+cd nightshade-mile
 python -m worldsmith_planner.make_club_district_plan
 ```
 
@@ -40,7 +40,7 @@ Writes `nightshade_mile/all_generators.pdf`.
 Render the 3D scene to an image:
 
 ```bash
-python NightshadeMile/render_preview.py hero
+python render_preview.py hero
 ```
 
 Writes `renders/nightshade_mile_hero.png`.
@@ -57,8 +57,7 @@ python -m worldsmith_planner.save_club_district_theme
 ```
 
 Self-check: `python -m worldsmith_planner.selfcheck_club_district`.
-57 of 58 checks pass here; the one fail is the shared themes check, because
-the other two themes (cyberpunk-city, TittyMountains) are not in this folder.
+All 59 checks pass here; the shared themes check is scoped to NightshadeMile.
 
 ## Notes
 
